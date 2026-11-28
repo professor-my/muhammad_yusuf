@@ -12,30 +12,39 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <a class="skip-link" href="#main">Asosiy mazmunga o‘tish</a>
+    <a class="skip-link" href="#main" data-i18n="skip">Asosiy mazmunga o‘tish</a>
     <header class="header">
       <a class="logo" href="#" aria-label="Bosh sahifa">MY<span>.</span></a>
       <nav class="nav" aria-label="Asosiy menyu">
-        <a href="#about">Men haqimda</a>
-        <a href="#projects">Ishlar</a>
-        <a href="#contact">Aloqa</a>
+        <a href="#about" data-i18n="nav.about">Men haqimda</a>
+        <a href="#projects" data-i18n="nav.work">Ishlar</a>
+        <a href="#contact" data-i18n="nav.contact">Aloqa</a>
       </nav>
-      <a class="header-btn" href="#contact">Bog‘lanish</a>
+      <div class="header-actions">
+        <select class="lang-select" aria-label="Til / Language">
+          <option value="uz">O‘zbekcha</option>
+          <option value="en">English</option>
+          <option value="ru">Русский</option>
+          <option value="ko">한국어</option>
+          <option value="ja">日本語</option>
+        </select>
+        <a class="header-btn" href="#contact" data-i18n="cta.contact">Bog‘lanish</a>
+      </div>
     </header>
 
     <main id="main">
       <section class="hero" id="about">
         <div class="hero-copy reveal">
           <p class="eyebrow"><span></span> <b class="role" data-roles="Full-stack Developer|ZAFAR ARENA asoschisi|ECE talabasi">Full-stack Developer</b></p>
-          <h1>Salom, men<br /><strong>Muhammad Yusuf<br />Abdurahmonov</strong></h1>
-          <p class="intro">
+          <h1 data-i18n-html="hero.title">Salom, men<br /><strong>Muhammad Yusuf<br />Abdurahmonov</strong></h1>
+          <p class="intro" data-i18n="hero.intro">
             Zamonaviy, tezkor va qulay web-ilovalar yarataman. Har bir detaldan
             foydalanuvchi tajribasi uchun foydalanaman.
           </p>
-          <p class="education-note"><span>Ta’lim</span> Ajou University</p>
+          <p class="education-note"><span data-i18n="hero.edu">Ta’lim</span> Ajou University</p>
           <div class="hero-actions">
-            <a class="primary-btn" href="#projects">Ishlarni ko‘rish <span>↗</span></a>
-            <a class="text-btn" href="#contact">Men bilan bog‘lanish <span>→</span></a>
+            <a class="primary-btn" href="#projects"><b data-i18n="hero.cta1">Ishlarni ko‘rish</b> <span>↗</span></a>
+            <a class="text-btn" href="#contact"><b data-i18n="hero.cta2">Men bilan bog‘lanish</b> <span>→</span></a>
           </div>
         </div>
 
@@ -46,10 +55,10 @@
             <img class="portrait-photo" src="assets/profile.webp" width="480" height="750" alt="Muhammad Yusuf Abdurahmonov portreti" />
             <span class="portrait-glare"></span>
           </div>
-          <div class="hello-bubble" aria-hidden="true">Assalomu alaykum! <span class="wave">🤍</span></div>
+          <div class="hello-bubble" data-gesture="heart"><b data-i18n="greet.text">Assalomu alaykum!</b> <span class="wave" aria-hidden="true" data-i18n="greet.emoji">🤍</span><button class="hello-sound" type="button" data-i18n-aria="greet.sound" aria-label="Ovozli salom">🔊</button></div>
           <div class="experience-card">
             <strong>20</strong>
-            <span>yoshda</span>
+            <span data-i18n="hero.age">yoshda</span>
           </div>
         </div>
       </section>
@@ -57,10 +66,10 @@
       <section class="projects" id="projects">
         <div class="section-heading reveal">
           <div>
-            <p class="eyebrow"><span></span> Tanlangan loyihalar</p>
-            <h2>So‘nggi ishlarim</h2>
+            <p class="eyebrow"><span></span> <b data-i18n="proj.eyebrow">Tanlangan loyihalar</b></p>
+            <h2 data-i18n="proj.title">So‘nggi ishlarim</h2>
           </div>
-          <a class="text-btn" href="https://github.com/professor-my" target="_blank" rel="noopener">GitHub’da ko‘rish <span>→</span></a>
+          <a class="text-btn" href="https://github.com/professor-my" target="_blank" rel="noopener"><b data-i18n="proj.more">GitHub’da ko‘rish</b> <span>→</span></a>
         </div>
 
         <div class="project-grid">
@@ -76,9 +85,9 @@
             </div>
             <div class="project-info">
               <div>
-                <p>Veb platforma · Next.js · NestJS</p>
+                <p data-i18n="p1.tag">Veb platforma · Next.js · NestJS</p>
                 <h3>ZAFAR ARENA</h3>
-                <span class="project-desc">O‘zbekistondagi PUBG Mobile va eFootball o‘yinchilari uchun turnir platformasi</span>
+                <span class="project-desc" data-i18n="p1.desc">O‘zbekistondagi PUBG Mobile va eFootball o‘yinchilari uchun turnir platformasi</span>
               </div>
               <a href="https://t.me/zafararena" target="_blank" rel="noopener" aria-label="ZAFAR ARENA Telegram kanali">↗</a>
             </div>
@@ -99,9 +108,9 @@
             </div>
             <div class="project-info">
               <div>
-                <p>Telegram bot · Node.js</p>
+                <p data-i18n="p2.tag">Telegram bot · Node.js</p>
                 <h3>@zafararena_bot</h3>
-                <span class="project-desc">Hisobni ulash, xona ma’lumotlarini yuborish va turnir bildirishnomalari</span>
+                <span class="project-desc" data-i18n="p2.desc">Hisobni ulash, xona ma’lumotlarini yuborish va turnir bildirishnomalari</span>
               </div>
               <a href="https://t.me/zafararena_bot" target="_blank" rel="noopener" aria-label="ZAFAR ARENA Telegram boti">↗</a>
             </div>
@@ -110,11 +119,11 @@
       </section>
 
       <section class="contact reveal" id="contact">
-        <p class="eyebrow"><span></span> Loyihangiz bormi?</p>
-        <h2>Keling, birga ajoyib ish qilamiz.</h2>
+        <p class="eyebrow"><span></span> <b data-i18n="contact.eyebrow">Loyihangiz bormi?</b></p>
+        <h2 data-i18n="contact.title">Keling, birga ajoyib ish qilamiz.</h2>
         <div class="contact-actions">
-          <a class="primary-btn" href="mailto:muhammadyusufabdurahmonov@outlook.com">Xabar yuborish <span>↗</span></a>
-          <a class="ghost-btn" href="https://t.me/nyctophilemyyy" target="_blank" rel="noopener">Telegram’da yozish <span>→</span></a>
+          <a class="primary-btn" href="mailto:muhammadyusufabdurahmonov@outlook.com"><b data-i18n="contact.mail">Xabar yuborish</b> <span>↗</span></a>
+          <a class="ghost-btn" href="https://t.me/nyctophilemyyy" target="_blank" rel="noopener"><b data-i18n="contact.tg">Telegram’da yozish</b> <span>→</span></a>
         </div>
       </section>
     </main>
@@ -129,6 +138,7 @@
       </div>
     </footer>
 
+    <script src="i18n.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
