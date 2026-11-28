@@ -700,3 +700,165 @@ footer { background: transparent; }
   footer { height: 130px; padding: 20px; grid-template-columns: 1fr 1fr; }
   footer p { display: none; }
 }
+
+/* ===== v2: full-length portrait, real projects, contact buttons ===== */
+
+.hero-art { height: 560px; }
+
+.portrait {
+  width: 340px;
+  height: 532px;
+  border-radius: 170px 170px 24px 24px;
+}
+
+.portrait-photo { object-position: center top; }
+
+.shape-one { top: 46px; }
+
+/* ZAFAR ARENA card */
+.preview-zafar {
+  background:
+    radial-gradient(circle at 82% 12%, rgba(200, 255, 99, .22), transparent 14rem),
+    linear-gradient(140deg, #1b1735, #2c2459);
+}
+
+.zafar-window {
+  position: absolute;
+  width: 78%;
+  height: 250px;
+  left: 11%;
+  top: 62px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 12px;
+  background: #110f21;
+  box-shadow: 0 24px 55px rgba(10, 8, 30, .45);
+}
+
+.zafar-top {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  background: #18152d;
+}
+
+.zafar-top i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3b365c;
+}
+
+.zafar-body {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  align-items: center;
+  gap: 20px;
+  padding: 28px 22px;
+}
+
+.zafar-logo {
+  width: 90px;
+  height: 104px;
+  display: grid;
+  place-items: center;
+  clip-path: polygon(50% 0, 100% 16%, 100% 68%, 50% 100%, 0 68%, 0 16%);
+  background: linear-gradient(160deg, #d3fb72, #8fcf2f);
+  color: #17132c;
+  font-size: 52px;
+  font-weight: 800;
+}
+
+.zafar-bracket { display: grid; gap: 10px; }
+
+.zafar-bracket span {
+  height: 22px;
+  border-left: 3px solid #8b5cf6;
+  border-radius: 6px;
+  background: #231e41;
+}
+
+.zafar-bracket span:nth-child(2) { width: 80%; border-left-color: #d3fb72; }
+.zafar-bracket span:nth-child(3) { width: 92%; }
+.zafar-bracket span:nth-child(4) { width: 64%; border-left-color: #d3fb72; }
+
+/* Telegram bot card */
+.preview-bot { background: linear-gradient(140deg, #e7f3fc, #b9dbf2); }
+.preview-bot .phone-back { background: #dbebf6; }
+
+.preview-bot .phone-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 10px;
+  background: #eef5fa;
+}
+
+.bubble {
+  display: block;
+  width: 76%;
+  height: 26px;
+  border-radius: 12px 12px 12px 4px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(30, 60, 90, .08);
+}
+
+.bubble.me {
+  width: 56%;
+  align-self: flex-end;
+  border-radius: 12px 12px 4px 12px;
+  background: #d3fb72;
+}
+
+.bubble.wide { width: 88%; height: 46px; }
+
+.project-desc {
+  display: block;
+  max-width: 400px;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.project-info { gap: 16px; }
+.project-info a { flex: 0 0 42px; }
+
+/* Contact buttons */
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.ghost-btn {
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 24px;
+  border: 1.5px solid rgba(255, 255, 255, .35);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  transition: transform .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.ghost-btn:hover {
+  transform: translateY(-3px);
+  border-color: var(--lime);
+  color: var(--lime);
+}
+
+@media (max-width: 560px) {
+  .hero-art { height: 480px; }
+  .portrait { width: 290px; height: 454px; }
+  .zafar-window { height: 200px; top: 50px; }
+  .zafar-body { grid-template-columns: 64px 1fr; gap: 14px; padding: 20px 16px; }
+  .zafar-logo { width: 64px; height: 74px; font-size: 36px; }
+  .zafar-bracket span { height: 16px; }
+}
