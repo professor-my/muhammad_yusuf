@@ -998,3 +998,103 @@ footer { background: transparent; }
 @media (max-width: 560px) {
   .hello-bubble { right: calc(50% - 178px); padding: 10px 14px; font-size: 14px; }
 }
+
+/* ===== v4: language switcher, voice button, culture-specific gestures ===== */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lang-select {
+  height: 40px;
+  padding: 0 30px 0 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%231b2030' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center / 10px;
+  color: var(--ink);
+  font: 700 13px "Manrope", sans-serif;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.lang-select:focus-visible {
+  outline: 3px solid #718b2f;
+  outline-offset: 3px;
+}
+
+.eyebrow b,
+.primary-btn b,
+.text-btn b,
+.ghost-btn b,
+.hello-bubble b { font-weight: inherit; }
+
+.hello-sound {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  margin-left: 2px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--lime);
+  font-size: 14px;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform .2s ease;
+}
+
+.hello-sound:hover { transform: scale(1.1); }
+
+.hello-sound:focus-visible {
+  outline: 3px solid #718b2f;
+  outline-offset: 2px;
+}
+
+/* Gestures: wave (EN/RU), bow (KO/JA), heart on chest (UZ) */
+.hello-bubble[data-gesture="wave"] .wave { transform-origin: 70% 75%; }
+.hello-bubble[data-gesture="wave"].is-on .wave { animation: g-wave 1.6s ease-in-out .5s 2; }
+.hello-bubble[data-gesture="wave"].replay .wave { animation: g-wave-again 1.6s ease-in-out 1; }
+
+.hello-bubble[data-gesture="bow"] .wave { transform-origin: 50% 100%; }
+.hello-bubble[data-gesture="bow"].is-on .wave { animation: g-bow 1.8s ease .5s 1; }
+.hello-bubble[data-gesture="bow"].replay .wave { animation: g-bow-again 1.8s ease 1; }
+
+@keyframes g-wave {
+  0%, 60%, 100% { transform: rotate(0); }
+  10%, 30% { transform: rotate(16deg); }
+  20%, 40% { transform: rotate(-10deg); }
+  50% { transform: rotate(10deg); }
+}
+
+@keyframes g-wave-again {
+  0%, 60%, 100% { transform: rotate(0); }
+  10%, 30% { transform: rotate(16deg); }
+  20%, 40% { transform: rotate(-10deg); }
+  50% { transform: rotate(10deg); }
+}
+
+@keyframes g-bow {
+  0%, 100% { transform: rotate(0); }
+  30%, 70% { transform: rotate(30deg) translateY(2px); }
+}
+
+@keyframes g-bow-again {
+  0%, 100% { transform: rotate(0); }
+  30%, 70% { transform: rotate(30deg) translateY(2px); }
+}
+
+/* Korean and Japanese headings need normal letter spacing */
+html[lang="ko"] .hero h1,
+html[lang="ja"] .hero h1 { letter-spacing: -1.5px; }
+
+html[lang="ko"] .section-heading h2,
+html[lang="ja"] .section-heading h2,
+html[lang="ko"] .contact h2,
+html[lang="ja"] .contact h2 { letter-spacing: -1px; }
+
+@media (max-width: 560px) {
+  .lang-select { height: 36px; font-size: 12px; }
+}
