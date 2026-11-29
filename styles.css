@@ -1098,3 +1098,86 @@ html[lang="ja"] .contact h2 { letter-spacing: -1px; }
 @media (max-width: 560px) {
   .lang-select { height: 36px; font-size: 12px; }
 }
+
+/* ===== v5: brand mark + modern name ===== */
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 15px;
+  letter-spacing: 0;
+}
+
+.logo-mark {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(23, 22, 27, .18);
+  transition: transform .4s cubic-bezier(.2, .7, .2, 1);
+}
+
+.logo-mark .lm-bg { fill: var(--ink); }
+
+.logo-mark .lm-chevron {
+  fill: none;
+  stroke: var(--lime);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .4s cubic-bezier(.2, .7, .2, 1);
+}
+
+.logo-mark .lm-cursor {
+  fill: var(--lime);
+  animation: lm-blink 1.1s steps(1, end) infinite;
+}
+
+.logo:hover .logo-mark { transform: rotate(-8deg) scale(1.06); }
+.logo:hover .lm-chevron { transform: translateX(1.5px); }
+
+.logo .logo-name,
+footer .footer-name {
+  font-family: "Unbounded", "Manrope", sans-serif;
+  color: var(--ink);
+}
+
+.logo .logo-name {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -.3px;
+  line-height: 1;
+}
+
+footer .footer-name {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: .2px;
+}
+
+@keyframes lm-blink { 50% { opacity: 0; } }
+
+@media (max-width: 560px) {
+  .logo { gap: 9px; }
+  .logo-mark { width: 34px; height: 34px; border-radius: 11px; }
+  .logo .logo-name { font-size: 13px; }
+  footer {
+    height: auto;
+    padding: 24px 20px 28px;
+    row-gap: 18px;
+    grid-template-columns: auto 1fr;
+  }
+  footer .footer-name {
+    display: block;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    text-align: left;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 380px) {
+  .logo .logo-name { display: none; }
+}
